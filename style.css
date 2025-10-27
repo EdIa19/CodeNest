@@ -1,0 +1,328 @@
+/* --- Configuración Global y Fuentes --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f7f9;
+    margin: 0;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- Encabezado --- */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px;
+    background-color: #ffffff;
+    border-bottom: 2px solid #e5e5e5;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+/* Estilo para el botón "Volver" */
+.back-btn {
+    font-size: 16px;
+    font-weight: 600;
+    color: #aaa;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.back-btn:hover {
+    color: #ff6b00;
+}
+
+.game-header .logo {
+    color: #ff6b00; /* Naranja distintivo */
+    font-size: 24px;
+}
+
+.game-header .stats {
+    display: flex;
+    gap: 20px;
+    font-size: 18px;
+}
+
+/* --- Contenedor Principal de la Lección --- */
+.lesson-container {
+    flex-grow: 1;
+    display: grid;
+    grid-template-columns: 300px 1fr 1fr;
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+        "instructions editor preview"
+        "footer footer footer";
+    gap: 20px;
+    padding: 20px;
+}
+
+/* --- Asignación de Áreas --- */
+.instructions { grid-area: instructions; }
+.code-editor  { grid-area: editor; }
+.live-preview { grid-area: preview; }
+.lesson-footer{ grid-area: footer; }
+
+/* --- Estilo de los Paneles --- */
+.panel {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.panel h2, .panel h3 {
+    margin-top: 0;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 10px;
+}
+
+/* --- Estilo del Editor y Resultado --- */
+#codeInput, #outputFrame {
+    flex-grow: 1;
+    width: 100%;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+#codeInput {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 16px;
+    padding: 10px;
+    resize: none;
+    min-height: 250px;
+}
+
+#outputFrame {
+    background-color: #ffffff;
+    min-height: 250px;
+}
+
+/* --- Estilo del Footer y Botón --- */
+.lesson-footer {
+    text-align: center;
+}
+
+#validateBtn {
+    background-color: #58cc02; /* Verde Duolingo */
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+    border: none;
+    padding: 15px 60px;
+    border-radius: 15px;
+    cursor: pointer;
+    text-transform: uppercase;
+    border-bottom: 5px solid #4aab01;
+    transition: all 0.1s ease-in-out;
+    width: auto;
+}
+
+#validateBtn:hover {
+    background-color: #62e002;
+}
+
+#validateBtn:active {
+    transform: translateY(3px);
+    border-bottom-width: 2px;
+}
+
+
+/* ------------------------------------------- */
+/* --- ESTILOS DE LOS POP-UPS (MODALS) --- */
+/* ------------------------------------------- */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    
+    /* ¡CORRECCIÓN! Usamos visibility y opacity para las transiciones */
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0s 0.2s, opacity 0.2s ease-in-out;
+}
+
+/* ¡REGLA AÑADIDA! Esto es lo que JS usa para mostrar el pop-up */
+.modal-overlay.show {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0s;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+/* Estilo para el botón 'X' */
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 32px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+    line-height: 1;
+}
+.modal-close:hover {
+    color: #333;
+}
+
+/* Borde de color Éxito vs Error */
+.modal-content.success {
+    border-top: 10px solid #58cc02;
+}
+.modal-content.error {
+    border-top: 10px solid #ff4b4b;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    font-size: 28px;
+}
+
+.modal-content.success h2 { color: #58cc02; }
+.modal-content.error h2 { color: #ff4b4b; }
+
+/* Botones dentro del Modal */
+.modal-btn {
+    width: 100%;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 15px;
+    border-radius: 12px;
+    border: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.modal-btn.next-lesson {
+    background-color: #58cc02;
+    color: white;
+    border-bottom: 4px solid #4aab01;
+}
+.modal-btn.next-lesson:active {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+}
+
+.modal-btn.retry {
+    background-color: #ff4b4b;
+    color: white;
+    border-bottom: 4px solid #d33f3f;
+}
+.modal-btn.retry:active {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+}
+
+
+/* Estilo de la sección del Mentor IA */
+.ai-mentor {
+    background-color: #f4f7f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 20px 0;
+    text-align: left;
+}
+.ai-mentor h4 {
+    margin: 0 0 10px 0;
+    color: #ff6b00;
+}
+.ai-mentor pre {
+    background-color: #2d2d2d;
+    color: #f1f1f1;
+    padding: 10px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+.ai-mentor code {
+    font-family: 'Courier New', Courier, monospace;
+}
+
+
+/* ------------------------------------------- */
+/* --- Diseño Responsivo (Magia Móvil) --- */
+/* ------------------------------------------- */
+@media (max-width: 800px) {
+    .game-header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px;
+    }
+
+    .lesson-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-template-areas:
+            "instructions"
+            "editor"
+            "preview"
+            "footer";
+        padding: 10px;
+        gap: 15px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+    
+    #validateBtn {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .modal-content {
+        padding: 20px;
+    }
+}
+
+/* ------------------------------------------- */
+/* --- ESTILOS PARA LOS BLOQUES DE CÓDIGO --- */
+/* ------------------------------------------- */
+
+/* Para <pre> DENTRO de las instrucciones */
+.instructions pre {
+    background-color: #f4f7f9;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #dcdcdc;
+    overflow-x: auto; /* Añade scroll horizontal */
+}
+
+/* Para <code> DENTRO de un <pre> */
+.instructions pre code {
+    background-color: transparent;
+    padding: 0;
+    border-radius: 0;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* Para <code> FUERA de un <pre> (inline) */
+.instructions code {
+    background-color: #e0e0e0;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', Courier, monospace;
+}

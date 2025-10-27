@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Zone - Lección</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="game-header">
+        <a href="dashboard.html" class="back-btn">❮ Volver</a>
+        
+        <div class="logo">CODE ZONE</div>
+        <div class="stats">
+            <span id="livesCount">❤️ 5</span>
+            <span id="pointsCount">🔥 0</span>
+        </div>
+    </header>
+    
+    <main class="lesson-container">
+
+        <section class="panel instructions">
+            <h2 id="lessonTitle">Cargando...</h2>
+            <div id="lessonInstructions"></div>
+        </section>
+
+        <section class="panel code-editor">
+            <h3>Tu Código (HTML)</h3>
+            <textarea id="codeInput" spellcheck="false"></textarea>
+        </section>
+
+        <section class="panel live-preview">
+            <h3>Resultado en Vivo</h3>
+            <iframe id="outputFrame"></iframe>
+        </section>
+
+        <footer class="lesson-footer">
+            <button id="validateBtn">Validar</button>
+        </footer>
+    </main>
+
+    <div id="successModal" class="modal-overlay">
+        <div class="modal-content success">
+            <span class="modal-close">&times;</span>
+            <h2>¡Correcto!</h2>
+            <p>Tu código ha pasado la validación. ¡Excelente trabajo!</p>
+            <div class="ai-mentor">
+                <h4>🧠 Tu Mentor IA dice:</h4>
+                <div id="aiMentorSuccess">
+                    <p><i>Analizando tu solución...</i></p>
+                </div>
+            </div>
+            <button class="modal-btn next-lesson">Continuar</button>
+        </div>
+    </div>
+
+    <div id="errorModal" class="modal-overlay">
+        <div class="modal-content error">
+            <span class="modal-close">&times;</span>
+            <h2>¡Casi lo tienes!</h2>
+            <p id="errorMessage">Parece que hay un pequeño error.</p>
+            <button class="modal-btn retry">Intentar de nuevo</button>
+        </div>
+    </div>
+
+    <div id="gameOverModal" class="modal-overlay">
+        <div class="modal-content error">
+            <span class="modal-close">&times;</span>
+            <h2>¡Oh no!</h2>
+            <p>¡Te has quedado sin vidas!</p>
+            <p>Vuelve al dashboard para practicar y recuperar vidas (próximamente).</p>
+            <button class="modal-btn retry" id="goToDashboardBtn">Volver al Camino</button>
+        </div>
+    </div>
+
+
+    <script src="lessons.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+

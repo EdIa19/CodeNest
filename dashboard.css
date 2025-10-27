@@ -1,0 +1,212 @@
+/* --- Estilos Generales --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f7f9;
+    margin: 0;
+    color: #333;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 40px;
+    background-color: #fff;
+    border-bottom: 3px solid #e5e5e5;
+}
+
+.header-main h1 {
+    color: #ff6b00;
+    margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.header-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.dashboard-header .stats {
+    display: flex;
+    gap: 25px;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+#practiceContainer { }
+
+.practice-btn {
+    background-color: #1cb0f6;
+    color: white !important;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    border-bottom: 4px solid #1899d6;
+    transition: all 0.1s ease-in-out;
+    display: inline-block;
+}
+.practice-btn:hover { background-color: #20c0ff; color: white; }
+.practice-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+
+/* --- Contenedor Principal del Camino --- */
+#lessonPathContainer {
+    display: flex;
+    justify-content: center;
+    padding: 40px 0;
+}
+
+#lessonPath {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 450px;
+    position: relative;
+    padding: 20px 0;
+}
+
+/* Líneas Verticales */
+#lessonPath::before {
+    /* ... (sin cambios) ... */
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 12px;
+    background-color: #e0e0e0;
+    border-radius: 6px;
+    z-index: 1;
+    transform: translateX(-6px);
+}
+
+/* ::after: La línea de PROGRESO (se superpone) */
+#lessonPath::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 12px;
+    height: var(--progress-height, 0%); /* Altura controlada por JS */
+    /* ¡CAMBIO AQUÍ! Usa la variable en lugar del gradiente fijo */
+    background: var(--progress-background, #F16529); /* Color/Gradiente de JS */
+    border-radius: 6px;
+    z-index: 2;
+    transform: translateX(-6px);
+    transition: height 0.5s ease-out, background 0.5s ease; /* Anima también el cambio de color */
+}
+/* --- Marcadores de Módulo --- */
+.module-marker {
+    background-color: #777;
+    color: white;
+    padding: 12px 25px 12px 30px;
+    border-radius: 25px;
+    font-weight: 700;
+    margin-bottom: 40px;
+    z-index: 10;
+    text-transform: uppercase;
+    font-size: 18px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 80%;
+    box-sizing: border-box;
+}
+.module-marker.module-html { background-color: #E54D26; }
+.module-marker.module-css { background-color: #264DE4; }
+.module-marker.module-javascript { background-color: #F0DB4F; color: #323330; } /* Amarillo JS (texto oscuro) */
+
+.module-status-icon {
+    font-size: 24px;
+    margin-left: 15px;
+}
+.module-status-icon.locked::before { content: '🔒'; }
+.module-status-icon.in-progress::before { content: '✏'; }
+.module-status-icon.completed::before { content: '✅'; }
+
+/* --- Nodos de Lección --- */
+.lesson-node {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    padding: 10px;
+    box-sizing: border-box;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+    border-bottom-width: 8px;
+    border-bottom-style: solid;
+    transition: all 0.2s ease-in-out, transform 0.15s ease-out, box-shadow 0.15s ease-out;
+    position: relative;
+    z-index: 10;
+    margin-bottom: 30px;
+    background-color: #aaa;
+}
+.lesson-node:active { transform: translateY(4px); border-bottom-width: 4px; }
+.lesson-node:nth-child(odd) { align-self: flex-start; }
+.lesson-node:nth-child(even) { align-self: flex-end; }
+
+/* Líneas Conectoras Horizontales */
+.lesson-node:not(.module-start-node)::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    height: 10px;
+    background-color: #dcdcdc;
+    z-index: 5;
+    transform: translateY(-5px);
+    width: 160px;
+}
+.lesson-node:nth-child(odd):not(.module-start-node)::before { left: 130px; }
+.lesson-node:nth-child(even):not(.module-start-node)::before { right: 130px; }
+
+/* Estados de Nodos */
+.lesson-node.module-html { background-color: #F16529; border-bottom-color: #E44D26; }
+.lesson-node.module-css { background-color: #2965F1; border-bottom-color: #264DE4; }
+.lesson-node.module-javascript { background-color: #F7DF1E; border-bottom-color: #D4BD0F; color: #323330; } /* Amarillo JS (texto oscuro) */
+
+.lesson-node.available { background-color: #58cc02; border-bottom-color: #4aab01; cursor: pointer; }
+.lesson-node.available::before { background-color: #58cc02; }
+
+.lesson-node.available:hover,
+.lesson-node.completed:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.lesson-node.completed { cursor: pointer; }
+.lesson-node.completed.module-html:hover { background-color: #FF842A; }
+.lesson-node.completed.module-css:hover { background-color: #4C82F1; }
+.lesson-node.completed.module-html::before { background-color: #F16529; }
+.lesson-node.completed.module-css::before { background-color: #2965F1; }
+.lesson-node.completed.module-javascript::before { background-color: #F7DF1E; }
+
+.lesson-node.locked {
+    background-color: #e5e5e5;
+    border-bottom-color: #c4c4c4;
+    color: #a0a0a0;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+.lesson-node.locked::before { background-color: #e5e5e5; opacity: 0.8; }
+
+.lesson-node.locked.no-lives {
+    background-color: #ff4b4b;
+    border-bottom-color: #d33f3f;
+    color: white;
+    opacity: 1;
+}
+.lesson-node.locked.no-lives::before { background-color: #ff4b4b; opacity: 1; }
